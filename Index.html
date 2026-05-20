@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corona Capital Partner — Portafolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&family=Montserrat+Alternates:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & ROOT ─────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:     #0A0A0A;
+  --ink2:    #131311;
+  --ink3:    #1C1B18;
+  --rose:    #B07868;
+  --rose-lt: #C99080;
+  --rose-dk: #8A5C50;
+  --rose-xs: #E8CEC8;
+  --cream:   #F0EBE4;
+  --cream2:  #E8E2DA;
+  --cream3:  #D4CEC6;
+  --snow:    #F8F5F1;
+  --white:   #FFFFFF;
+  --mist:    rgba(240,235,228,0.06);
+  --mist2:   rgba(240,235,228,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+*, *::before, *::after{cursor:default}
+a{cursor:pointer}
+
+/* ─── NAVIGATION ──────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 3.5rem;
+  transition:all .5s cubic-bezier(.16,1,.3,1);
+}
+nav.solid{
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:.5px solid rgba(176,120,104,.18);
+}
+.n-brand{
+  display:flex;align-items:center;gap:1rem;
+}
+.n-logo{
+  width:32px;height:32px;
+  border:1px solid var(--rose);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.n-logo::before{
+  content:'';position:absolute;
+  width:18px;height:18px;
+  border:1px solid var(--rose);
+  transform:rotate(45deg);
+}
+.n-name{
+  font-size:.62rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--cream);
+}
+.n-links{display:flex;gap:2.5rem;list-style:none}
+.n-links a{
+  font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(240,235,228,.45);text-decoration:none;
+  transition:color .25s;
+}
+.n-links a:hover{color:var(--rose-lt)}
+.n-tag{
+  font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(176,120,104,.55);
+  border:.5px solid rgba(176,120,104,.25);
+  padding:.32rem .9rem;
+}
+
+/* ─── SCROLL DOTS ─────────────────────────────── */
+#sdots{
+  position:fixed;right:2.2rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.55rem;z-index:150;
+}
+.sd{
+  width:4px;height:4px;border-radius:50%;
+  background:rgba(240,235,228,.2);
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+  cursor:pointer;
+}
+.sd.on{background:var(--rose);height:18px;border-radius:2px}
+
+/* ─── REVEAL ──────────────────────────────────── */
+.rv{
+  opacity:0;transform:translateY(32px);
+  transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);
+}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+.d5{transition-delay:.6s} .d6{transition-delay:.72s}
+
+/* ─── SHARED HELPERS ──────────────────────────── */
+.eyebrow{
+  font-size:.58rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--rose);display:flex;align-items:center;gap:.85rem;
+  margin-bottom:1.4rem;
+}
+.eyebrow::before{content:'';display:block;width:2rem;height:.5px;background:var(--rose);flex-shrink:0}
+.dk-eyebrow{color:var(--rose-dk)}
+.dk-eyebrow::before{background:var(--rose-dk)}
+
+.section-title{
+  font-size:clamp(2.2rem,4.5vw,4rem);font-weight:800;
+  letter-spacing:-.02em;line-height:1.02;
+  text-transform:uppercase;
+}
+.rose-word{color:var(--rose)}
+.rule{width:2.8rem;height:.5px;background:var(--rose);margin:1.6rem 0}
+.dk-rule{background:var(--rose-dk)}
+
+p.body{
+  font-size:.82rem;font-weight:300;line-height:1.85;
+  color:rgba(240,235,228,.6);
+  max-width:52ch;
+}
+p.body-dk{
+  font-size:.82rem;font-weight:300;line-height:1.85;
+  color:rgba(10,10,10,.55);
+  max-width:52ch;
+}
+
+/* ─── DECORATIVE LINES (diagonal, original style) */
+.deco-diag{
+  position:absolute;pointer-events:none;z-index:1;
+  overflow:hidden;
+}
+.diag-line{
+  position:absolute;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent 0%,var(--rose) 40%,rgba(176,120,104,.3) 100%);
+  transform-origin:left center;
+}
+
+/* ─── SECTION WRAPPERS ────────────────────────── */
+section{
+  position:relative;overflow:hidden;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.pad{padding:7rem 3.5rem}
+.pad-sm{padding:5.5rem 3.5rem}
+
+/* ══════════════════════════════════════════════════
+   01  PORTADA
+══════════════════════════════════════════════════ */
+#s1{min-height:100vh;background:var(--ink);justify-content:flex-end;padding-bottom:0}
+
+/* diagonal deco lines — exact style from original */
+.portada-deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pd-line1{
+  position:absolute;bottom:32%;left:-5%;
+  width:120%;height:2px;
+  background:linear-gradient(90deg,transparent 0%,rgba(176,120,104,.55) 35%,rgba(176,120,104,.12) 100%);
+  transform:rotate(-14deg);
+  transform-origin:left center;
+}
+.pd-line2{
+  position:absolute;bottom:28%;left:-5%;
+  width:120%;height:.5px;
+  background:linear-gradient(90deg,transparent 0%,rgba(176,120,104,.25) 35%,transparent 100%);
+  transform:rotate(-14deg);
+  transform-origin:left center;
+}
+.pd-corner{
+  position:absolute;top:0;right:0;
+  width:220px;height:220px;
+  border-right:.5px solid rgba(176,120,104,.1);
+  border-bottom:.5px solid rgba(176,120,104,.1);
+}
+.pd-dot-grid{
+  position:absolute;top:3.5rem;left:3.5rem;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:18px;
+  opacity:.12;
+}
+.pd-dot{width:2px;height:2px;border-radius:50%;background:var(--rose)}
+
+.portada-inner{
+  position:relative;z-index:2;
+  padding:0 3.5rem 5rem;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:flex-end;gap:3rem;
+}
+.pd-super{
+  font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;
+  color:rgba(240,235,228,.3);margin-bottom:2.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.pd-super::before{content:'';width:2.5rem;height:.5px;background:rgba(176,120,104,.4)}
+.pd-h1{
+  font-size:clamp(4.5rem,11vw,10.5rem);
+  font-weight:900;text-transform:uppercase;
+  letter-spacing:-.025em;line-height:.9;
+}
+.pd-h1 .capital-word{
+  display:block;color:var(--rose);
+  -webkit-text-stroke:.5px var(--rose);
+}
+.pd-h1 .outline-word{
+  display:block;color:transparent;
+  -webkit-text-stroke:1.5px rgba(240,235,228,.15);
+  font-size:.75em;
+}
+.pd-sub{
+  margin-top:2rem;
+  display:inline-block;
+  background:rgba(176,120,104,.12);
+  border:.5px solid rgba(176,120,104,.3);
+  padding:.6rem 1.4rem;
+  font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose-lt);
+}
+.pd-conf{
+  font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,235,228,.25);margin-top:.8rem;
+}
+.pd-right{text-align:right}
+.pd-tagline{
+  font-size:clamp(.9rem,1.5vw,1.1rem);font-weight:300;font-style:italic;
+  color:rgba(240,235,228,.5);line-height:1.7;margin-bottom:2rem;
+}
+.pd-url{
+  font-size:.6rem;font-weight:400;letter-spacing:.2em;
+  color:rgba(176,120,104,.45);
+}
+.pd-scroll{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.58rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,235,228,.3);margin-top:3rem;
+}
+.pd-scroll-bar{
+  width:2.5rem;height:.5px;background:rgba(176,120,104,.4);
+  animation:barPulse 2.4s ease-in-out infinite;
+}
+@keyframes barPulse{0%,100%{transform:scaleX(1);opacity:.4}50%{transform:scaleX(1.6);opacity:.9}}
+
+/* ══════════════════════════════════════════════════
+   02  ÍNDICE DE CONTENIDO
+══════════════════════════════════════════════════ */
+#s2{background:var(--cream);color:var(--ink);min-height:auto}
+.index-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:0;
+  margin-top:2.5rem;
+  border:.5px solid rgba(10,10,10,.1);
+}
+.idx-item{
+  display:flex;align-items:flex-start;gap:1.5rem;
+  padding:1.6rem 2rem;
+  border-right:.5px solid rgba(10,10,10,.08);
+  border-bottom:.5px solid rgba(10,10,10,.08);
+  transition:background .3s;
+  position:relative;overflow:hidden;
+}
+.idx-item:hover{background:rgba(176,120,104,.06)}
+.idx-item:nth-child(2n){border-right:none}
+.idx-num{
+  width:2.2rem;height:2.2rem;
+  background:var(--rose);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;color:var(--cream);
+  flex-shrink:0;margin-top:.1rem;
+}
+.idx-body h4{
+  font-size:.82rem;font-weight:700;letter-spacing:.02em;
+  color:var(--ink);margin-bottom:.3rem;
+}
+.idx-body p{font-size:.7rem;font-weight:300;color:rgba(10,10,10,.5)}
+.idx-dots{
+  margin-left:auto;
+  display:flex;gap:.3rem;align-items:center;
+  flex-shrink:0;
+}
+.idx-dot{width:3px;height:3px;border-radius:50%;background:rgba(10,10,10,.2)}
+
+/* ══════════════════════════════════════════════════
+   03  SOBRE NOSOTROS
+══════════════════════════════════════════════════ */
+#s3{background:var(--ink2)}
+
+.s3-deco-ring{
+  position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:480px;height:480px;
+  border-radius:50%;
+  border:.5px solid rgba(176,120,104,.08);
+  pointer-events:none;z-index:1;
+}
+.s3-deco-ring::before{
+  content:'';position:absolute;inset:40px;
+  border-radius:50%;
+  border:.5px solid rgba(176,120,104,.05);
+}
+.s3-deco-ring::after{
+  content:'';position:absolute;inset:80px;
+  border-radius:50%;
+  border:.5px solid rgba(176,120,104,.04);
+}
+
+.s3-inner{
+  position:relative;z-index:2;
+  padding:7rem 3.5rem;
+}
+.s3-super{
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:800;text-transform:uppercase;
+  letter-spacing:-.02em;line-height:1;
+  margin-bottom:3rem;color:rgba(240,235,228,.08);
+  -webkit-text-stroke:.5px rgba(176,120,104,.12);
+  pointer-events:none;
+}
+
+.diferencia-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.5px;background:rgba(176,120,104,.12);
+  margin:2rem 0;
+}
+.df-card{
+  background:var(--ink2);
+  padding:2.2rem 1.8rem;
+  position:relative;overflow:hidden;
+  transition:background .4s;
+}
+.df-card:hover{background:rgba(176,120,104,.06)}
+.df-card.highlight{background:var(--rose);color:var(--cream)}
+.df-card.highlight p{color:rgba(240,235,228,.75)}
+.df-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.df-card:not(.highlight):hover::after{transform:scaleX(1)}
+.df-card h3{
+  font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.df-card.highlight h3{color:var(--cream)}
+.df-card p{font-size:.75rem;font-weight:300;color:rgba(240,235,228,.45);line-height:1.75}
+
+.mision-text{
+  font-size:.88rem;font-weight:300;line-height:1.85;
+  color:rgba(240,235,228,.6);max-width:70ch;margin:1.2rem 0;
+}
+.mision-accent{
+  font-size:.82rem;font-weight:700;color:var(--rose);letter-spacing:.02em;
+  margin-top:.5rem;
+}
+
+.pillars-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:.5px;background:rgba(176,120,104,.1);
+  margin-top:2rem;
+}
+.pillar-card{
+  background:var(--ink);
+  padding:1.6rem 1.4rem;
+  transition:background .3s;
+  position:relative;
+}
+.pillar-card:first-child{background:rgba(10,10,10,.6)}
+.pillar-card:hover{background:rgba(176,120,104,.06)}
+.pillar-card h4{
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rose-lt);margin-bottom:.6rem;
+}
+.pillar-card p{font-size:.7rem;font-weight:300;color:rgba(240,235,228,.4);line-height:1.7}
+
+.quote-block{
+  margin-top:3rem;
+  border-left:2px solid var(--rose);
+  padding:1.2rem 2rem;
+  background:rgba(176,120,104,.05);
+}
+.quote-block p{
+  font-size:1rem;font-weight:300;font-style:italic;
+  color:rgba(240,235,228,.65);line-height:1.7;
+}
+
+/* ══════════════════════════════════════════════════
+   04  MODELO DE RENTABILIDAD
+══════════════════════════════════════════════════ */
+#s4{background:var(--cream);color:var(--ink)}
+
+.rend-hero{
+  text-align:center;
+  background:var(--ink);
+  color:var(--cream);
+  padding:2.5rem 3.5rem;
+  margin-bottom:3rem;
+  position:relative;overflow:hidden;
+}
+.rend-hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(176,120,104,.03) 80px,rgba(176,120,104,.03) 81px);
+}
+.rend-label{
+  font-size:.6rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(240,235,228,.4);margin-bottom:.8rem;position:relative;z-index:1;
+}
+.rend-number{
+  font-size:clamp(3.5rem,8vw,7rem);font-weight:900;letter-spacing:-.03em;
+  line-height:1;position:relative;z-index:1;
+  color:var(--cream);
+}
+.rend-number .pct{color:var(--rose)}
+.rend-sub{
+  font-size:.65rem;font-weight:300;color:rgba(240,235,228,.35);
+  letter-spacing:.1em;margin-top:.6rem;position:relative;z-index:1;
+}
+
+.assets-section h3{
+  font-size:.65rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rose-dk);margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.assets-section h3::after{content:'';flex:1;height:.5px;background:rgba(10,10,10,.12)}
+
+.assets-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.5px;
+  background:rgba(10,10,10,.08);margin-bottom:.5px;
+}
+.assets-grid-2{grid-template-columns:repeat(2,1fr)}
+.asset-card{
+  background:var(--cream);padding:1.6rem 1.6rem;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.asset-card:hover{background:var(--cream2)}
+.asset-card.featured{background:var(--ink);color:var(--cream)}
+.asset-card.featured p{color:rgba(240,235,228,.5)}
+.asset-n{
+  font-size:.6rem;font-weight:700;letter-spacing:.2em;
+  color:var(--rose);margin-bottom:.5rem;
+  font-variant-numeric:tabular-nums;
+}
+.asset-card.featured .asset-n{color:var(--rose-lt)}
+.asset-card h4{
+  font-size:.88rem;font-weight:700;color:var(--ink);
+  margin-bottom:.3rem;
+}
+.asset-card.featured h4{color:var(--cream)}
+.asset-card p{font-size:.7rem;font-weight:300;color:rgba(10,10,10,.5);line-height:1.6}
+
+.ganancias-section{margin-top:3rem}
+.ganancias-list{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:.5px;background:rgba(10,10,10,.08);
+  margin-top:1.4rem;
+}
+.gain-item{
+  background:var(--cream);
+  padding:1.4rem 1.6rem;
+  display:flex;gap:1rem;align-items:flex-start;
+  transition:background .3s;
+}
+.gain-item:hover{background:var(--cream2)}
+.gain-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--rose);flex-shrink:0;margin-top:.45rem;
+}
+.gain-item h5{font-size:.78rem;font-weight:700;color:var(--ink);margin-bottom:.25rem}
+.gain-item p{font-size:.7rem;font-weight:300;color:rgba(10,10,10,.5);line-height:1.6}
+
+.chart-section{margin-top:3rem}
+.chart-bars{
+  display:flex;align-items:flex-end;gap:2px;
+  height:120px;
+  position:relative;
+}
+.chart-bars::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:.5px;background:rgba(10,10,10,.1);
+}
+.cb{
+  flex:1;
+  background:rgba(176,120,104,.2);
+  position:relative;cursor:default;
+  transition:background .3s;
+  min-height:4px;
+}
+.cb:hover{background:rgba(176,120,104,.45)}
+.cb.last{background:var(--rose)}
+.cb.last:hover{background:var(--rose-lt)}
+.cb .pct-label{
+  position:absolute;top:-1.8rem;left:50%;transform:translateX(-50%);
+  font-size:.65rem;font-weight:700;color:var(--rose-dk);white-space:nowrap;
+}
+.cb .yr-label{
+  position:absolute;bottom:-1.8rem;left:50%;transform:translateX(-50%);
+  font-size:.6rem;font-weight:500;color:rgba(10,10,10,.4);white-space:nowrap;
+}
+.chart-caption{
+  margin-top:3rem;
+  font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(10,10,10,.3);text-align:center;
+}
+
+/* ══════════════════════════════════════════════════
+   05  ECOSISTEMA FINANCIERO
+══════════════════════════════════════════════════ */
+#s5{background:var(--ink3)}
+.eco-deco-line{
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--rose) 30%,rgba(176,120,104,.2) 70%,transparent 100%);
+}
+.eco-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.5px;background:rgba(176,120,104,.1);
+  margin-top:2.5rem;
+}
+.eco-card{
+  background:var(--ink3);
+  padding:2rem 1.8rem;
+  position:relative;overflow:hidden;
+  transition:background .35s;
+}
+.eco-card:hover{background:rgba(176,120,104,.06)}
+.eco-card.dark{background:rgba(10,10,10,.5)}
+.eco-num{
+  font-size:2.5rem;font-weight:900;letter-spacing:-.03em;
+  color:var(--rose);opacity:.4;
+  line-height:1;margin-bottom:1rem;
+}
+.eco-card h4{
+  font-size:.82rem;font-weight:700;color:var(--cream);
+  margin-bottom:.5rem;
+}
+.eco-card p{font-size:.72rem;font-weight:300;color:rgba(240,235,228,.4);line-height:1.7}
+
+.eco-highlight{
+  margin-top:.5px;
+  background:var(--rose);
+  padding:1.8rem 2.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;
+}
+.eco-highlight p{
+  font-size:.8rem;font-weight:700;letter-spacing:.04em;
+  color:var(--cream);max-width:60ch;
+}
+.eco-highlight small{
+  font-size:.7rem;font-weight:300;
+  color:rgba(240,235,228,.75);display:block;margin-top:.4rem;
+}
+.eco-tag{
+  font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(10,10,10,.5);
+  border:.5px solid rgba(10,10,10,.2);
+  padding:.4rem 1rem;white-space:nowrap;flex-shrink:0;
+}
+
+/* ══════════════════════════════════════════════════
+   06  BENEFICIOS DEL CLUB PRIVADO
+══════════════════════════════════════════════════ */
+#s6{background:var(--snow);color:var(--ink);min-height:auto}
+.club-deco-top{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--rose) 0%,rgba(176,120,104,.2) 60%,transparent 100%);
+}
+
+.club-intro{
+  font-size:.85rem;font-style:italic;font-weight:300;
+  color:rgba(10,10,10,.5);margin-top:.5rem;margin-bottom:2.5rem;
+}
+.viajes-section h3{
+  font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rose-dk);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.viajes-section h3::after{content:'';flex:1;height:.5px;background:rgba(10,10,10,.1)}
+
+.viajes-list{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:0;
+  border:.5px solid rgba(10,10,10,.08);
+  margin-bottom:2.5rem;
+}
+.vi-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.1rem 1.4rem;
+  border-right:.5px solid rgba(10,10,10,.06);
+  border-bottom:.5px solid rgba(10,10,10,.06);
+  transition:background .3s;
+}
+.vi-item:nth-child(2n){border-right:none}
+.vi-item:hover{background:rgba(176,120,104,.04)}
+.vi-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--rose);flex-shrink:0;margin-top:.45rem;
+}
+.vi-item p{font-size:.74rem;font-weight:300;color:rgba(10,10,10,.6);line-height:1.6}
+
+.aerolineas-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(10,10,10,.35);margin-bottom:1.2rem;
+}
+.aerolineas-grid{
+  display:flex;gap:.5px;flex-wrap:wrap;
+  background:rgba(10,10,10,.06);
+  margin-bottom:2.5rem;
+}
+.al-card{
+  flex:1;min-width:140px;
+  background:var(--snow);
+  padding:1.4rem 1.2rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s;
+}
+.al-card:hover{background:var(--cream)}
+.al-name{
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;
+  color:rgba(10,10,10,.45);text-align:center;
+  text-transform:uppercase;
+}
+
+.clubes-grid{
+  background:var(--ink);
+  padding:2rem 2rem;
+}
+.clubes-grid h3{
+  font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:1.4rem;
+}
+.cl-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:.75rem 0;
+  border-bottom:.5px solid rgba(240,235,228,.06);
+}
+.cl-item:last-child{border-bottom:none}
+.cl-dot{
+  width:5px;height:5px;border-radius:50%;background:var(--rose);
+  flex-shrink:0;margin-top:.4rem;
+}
+.cl-item p{font-size:.74rem;font-weight:300;color:rgba(240,235,228,.5);line-height:1.6}
+.club-footer{
+  font-size:.78rem;font-style:italic;font-weight:300;
+  color:rgba(10,10,10,.4);margin-top:2rem;text-align:center;
+}
+
+/* ══════════════════════════════════════════════════
+   07  FORMACIÓN Y LIDERAZGO
+══════════════════════════════════════════════════ */
+#s7{background:var(--ink);min-height:auto}
+.lider-meta{
+  display:flex;gap:2rem;align-items:center;margin-top:.8rem;margin-bottom:1.5rem;
+}
+.lider-badge{
+  font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  border:.5px solid rgba(176,120,104,.3);color:var(--rose);padding:.3rem .8rem;
+}
+.lider-desc{
+  font-size:.8rem;font-weight:300;line-height:1.8;
+  color:rgba(240,235,228,.55);max-width:68ch;margin-bottom:2.5rem;
+}
+
+.lider-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:.5px;background:rgba(176,120,104,.08);
+  margin-bottom:.5px;
+}
+.lider-grid-bot{grid-template-columns:repeat(3,1fr)}
+.ld-card{
+  background:var(--ink);
+  padding:1.8rem 1.5rem;
+  transition:background .35s;
+  position:relative;overflow:hidden;
+}
+.ld-card:hover{background:rgba(176,120,104,.06)}
+.ld-card.dk{background:rgba(10,10,10,.5)}
+.ld-card.dk:hover{background:rgba(176,120,104,.1)}
+.ld-n{
+  font-size:.6rem;font-weight:700;letter-spacing:.2em;color:rgba(176,120,104,.45);
+  margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;
+}
+.ld-n::before{content:'';width:1rem;height:.5px;background:var(--rose);opacity:.4}
+.ld-card h4{font-size:.85rem;font-weight:700;color:var(--cream);margin-bottom:.35rem}
+.ld-card p{font-size:.7rem;font-weight:300;color:rgba(240,235,228,.4);line-height:1.65}
+
+/* ══════════════════════════════════════════════════
+   08  PROGRAMAS EDUCATIVOS
+══════════════════════════════════════════════════ */
+#s8{background:var(--cream2);color:var(--ink);min-height:auto}
+.edu-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2rem;margin-top:2rem;
+}
+.edu-col{
+  background:var(--cream);
+  border:.5px solid rgba(10,10,10,.08);
+  padding:2rem;
+}
+.edu-col.dark{
+  background:var(--ink);
+  border:none;
+  color:var(--cream);
+}
+.edu-col-label{
+  font-size:.58rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rose-dk);margin-bottom:.3rem;
+}
+.edu-col.dark .edu-col-label{color:var(--rose-lt)}
+.edu-col h3{
+  font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  margin-bottom:.3rem;
+}
+.edu-col.dark h3{color:var(--cream)}
+.edu-col .sub-level{
+  font-size:.62rem;font-weight:400;letter-spacing:.1em;
+  color:rgba(10,10,10,.4);margin-bottom:1.4rem;
+}
+.edu-col.dark .sub-level{color:rgba(240,235,228,.35)}
+.edu-col hr{border:none;border-top:.5px solid rgba(10,10,10,.1);margin:1rem 0}
+.edu-col.dark hr{border-top-color:rgba(240,235,228,.08)}
+
+.prog-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.prog-list li{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:.75rem 0;border-bottom:.5px solid rgba(10,10,10,.07);
+  font-size:.75rem;font-weight:300;color:rgba(10,10,10,.7);
+}
+.prog-list li:last-child{border-bottom:none}
+.prog-list .ln{
+  font-size:.58rem;font-weight:700;letter-spacing:.1em;
+  color:var(--rose-dk);flex-shrink:0;padding-top:.1rem;
+}
+
+.maestria-item{
+  padding:1rem 0;
+  border-bottom:.5px solid rgba(240,235,228,.07);
+}
+.maestria-item:last-of-type{border-bottom:none}
+.maestria-item h5{
+  display:flex;align-items:center;gap:.7rem;
+  font-size:.8rem;font-weight:700;color:var(--cream);margin-bottom:.3rem;
+}
+.maestria-item h5::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--rose);flex-shrink:0}
+.maestria-item p{font-size:.7rem;font-weight:300;color:rgba(240,235,228,.4);line-height:1.6;padding-left:1.1rem}
+
+.incluye-section{margin-top:1.4rem}
+.incluye-label{
+  font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:.8rem;
+}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.inc-list li{
+  font-size:.7rem;font-weight:300;color:rgba(240,235,228,.5);
+  display:flex;gap:.6rem;align-items:flex-start;
+}
+.inc-list li::before{content:'·';color:var(--rose);flex-shrink:0}
+
+.idiomas-strip{
+  margin-top:2rem;
+  background:var(--rose);
+  display:grid;grid-template-columns:auto 1fr repeat(4,1fr);
+  gap:0;align-items:center;
+}
+.idiomas-strip .il-label{
+  padding:1.2rem 1.6rem;
+  font-size:.58rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(10,10,10,.5);
+  border-right:.5px solid rgba(10,10,10,.1);
+}
+.idiomas-strip .il-sub{
+  padding:1.2rem 1.6rem;
+  font-size:.65rem;font-weight:300;color:rgba(10,10,10,.55);
+  border-right:.5px solid rgba(10,10,10,.08);
+}
+.idiomas-strip .il-lang{
+  padding:1.2rem 1.2rem;
+  text-align:center;
+  font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(10,10,10,.65);
+  border-right:.5px solid rgba(10,10,10,.08);
+}
+.idiomas-strip .il-lang:last-child{border-right:none}
+
+/* ══════════════════════════════════════════════════
+   09  CERTIFICACIÓN INTERNACIONAL
+══════════════════════════════════════════════════ */
+#s9{background:var(--ink2);min-height:auto}
+.cert-intro{
+  font-size:.78rem;font-weight:300;color:rgba(240,235,228,.45);
+  margin-top:.5rem;margin-bottom:2.5rem;
+}
+.cert-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:.5px;background:rgba(176,120,104,.08);
+  margin-bottom:2.5rem;
+}
+.cert-card{
+  background:var(--ink2);
+  padding:2rem 2rem;
+  display:flex;gap:1.5rem;align-items:flex-start;
+  transition:background .35s;
+}
+.cert-card.dk{background:rgba(10,10,10,.5)}
+.cert-card:hover{background:rgba(176,120,104,.07)}
+.cert-icon{
+  width:3rem;height:3rem;border-radius:50%;
+  border:.5px solid rgba(176,120,104,.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  background:rgba(176,120,104,.08);
+}
+.cert-icon span{font-size:1rem;color:var(--rose)}
+.cert-card h4{font-size:.88rem;font-weight:700;color:var(--cream);margin-bottom:.4rem}
+.cert-card p{font-size:.72rem;font-weight:300;color:rgba(240,235,228,.4);line-height:1.65}
+
+.alianzas-section{margin-bottom:2.5rem}
+.alianzas-section h4{
+  font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rose-dk);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.alianzas-section h4::after{content:'';flex:1;height:.5px;background:rgba(176,120,104,.15)}
+.alianzas-item{
+  display:flex;gap:.8rem;align-items:flex-start;
+  font-size:.75rem;font-weight:300;color:rgba(240,235,228,.5);
+}
+.alianzas-item::before{content:'·';color:var(--rose)}
+
+.cert-cta-block{
+  background:var(--rose);padding:2.5rem 2.5rem;
+  text-align:center;
+}
+.cert-cta-block h3{
+  font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:rgba(10,10,10,.8);margin-bottom:.8rem;
+}
+.cert-cta-block p{
+  font-size:.78rem;font-weight:300;
+  color:rgba(10,10,10,.6);line-height:1.7;max-width:60ch;margin:0 auto;
+}
+.cert-cta-block em{
+  display:block;font-style:italic;
+  font-size:.72rem;color:rgba(10,10,10,.5);margin-top:.8rem;
+}
+
+/* ══════════════════════════════════════════════════
+   10  NUESTRA VISIÓN
+══════════════════════════════════════════════════ */
+#s10{background:var(--ink);min-height:100vh}
+
+.vision-bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:clamp(6rem,18vw,16rem);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:.5px rgba(176,120,104,.06);
+  white-space:nowrap;pointer-events:none;z-index:0;
+  user-select:none;
+}
+
+.vision-inner{position:relative;z-index:1;padding:7rem 3.5rem}
+.vision-lead{
+  font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  margin-bottom:.6rem;
+}
+.vision-lead em{font-style:italic;color:var(--rose)}
+.vision-body{
+  font-size:.82rem;font-weight:300;line-height:1.85;
+  color:rgba(240,235,228,.5);max-width:60ch;margin:1.2rem 0 3rem;
+}
+
+.vision-pillars{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.5px;background:rgba(176,120,104,.08);
+  margin-bottom:3rem;
+}
+.vp-card{
+  background:var(--ink);padding:2rem 1.8rem;
+  text-align:center;transition:background .35s;
+}
+.vp-card:nth-child(2){background:rgba(10,10,10,.5)}
+.vp-card:hover{background:rgba(176,120,104,.07)}
+.vp-icon{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--rose);margin:0 auto 1.2rem;
+}
+.vp-card p{
+  font-size:.78rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--cream);line-height:1.4;
+}
+
+.creemos-block{
+  background:rgba(176,120,104,.06);
+  border:.5px solid rgba(176,120,104,.15);
+  padding:2.5rem;
+  margin-bottom:3rem;
+}
+.creemos-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:1.2rem;
+}
+.creemos-block h3{
+  font-size:.9rem;font-weight:700;letter-spacing:.02em;
+  color:var(--cream);margin-bottom:.8rem;line-height:1.4;
+}
+.creemos-block p{
+  font-size:.78rem;font-weight:300;line-height:1.75;
+  color:rgba(240,235,228,.5);
+}
+
+.vision-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:.5px;background:rgba(176,120,104,.08);
+}
+.vs-cell{
+  background:var(--ink);padding:1.8rem 1.4rem;text-align:center;
+  transition:background .35s;
+}
+.vs-cell:hover{background:rgba(176,120,104,.07)}
+.vs-num{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;
+  letter-spacing:-.03em;color:var(--rose);
+  line-height:1;margin-bottom:.4rem;
+}
+.vs-label{
+  font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(240,235,228,.3);
+}
+.vs-sub{
+  font-size:.62rem;font-weight:300;color:rgba(240,235,228,.2);
+  margin-top:.2rem;
+}
+
+/* ══════════════════════════════════════════════════
+   CIERRE
+══════════════════════════════════════════════════ */
+#s11{
+  background:var(--ink);min-height:60vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:6rem 3.5rem;
+  position:relative;
+}
+.cierre-deco{
+  position:absolute;top:0;left:0;right:0;
+  height:.5px;
+  background:linear-gradient(90deg,transparent,var(--rose) 30%,rgba(176,120,104,.2) 70%,transparent);
+}
+.cierre-logo{
+  font-size:clamp(2rem,5vw,4rem);font-weight:900;text-transform:uppercase;
+  letter-spacing:.05em;line-height:1;margin-bottom:.5rem;
+}
+.cierre-logo .rl{color:var(--rose)}
+.cierre-tagline{
+  font-size:.95rem;font-weight:300;font-style:italic;
+  color:rgba(240,235,228,.3);margin-bottom:3.5rem;
+}
+.cierre-rule{width:3.5rem;height:.5px;background:var(--rose);margin:2.5rem auto}
+.cierre-contacts{
+  display:flex;gap:4rem;justify-content:center;margin-bottom:3rem;
+}
+.cc-item .cc-l{
+  font-size:.55rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(240,235,228,.25);margin-bottom:.4rem;
+}
+.cc-item .cc-v{
+  font-size:.78rem;font-weight:400;letter-spacing:.05em;
+  color:rgba(240,235,228,.5);
+}
+.seal-box{
+  font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,235,228,.15);
+  border:.5px solid rgba(240,235,228,.08);
+  padding:.55rem 1.5rem;
+}
+.cierre-yr{
+  position:absolute;bottom:2rem;right:3.5rem;
+  font-size:.6rem;font-weight:500;letter-spacing:.2em;
+  color:rgba(240,235,228,.1);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────── */
+@media(max-width:960px){
+  nav{padding:1.2rem 1.5rem}
+  .n-links{display:none}
+  .pad,.pad-sm{padding:5.5rem 1.5rem}
+  .portada-inner{grid-template-columns:1fr;padding:0 1.5rem 4rem}
+  .pd-right{display:none}
+  .diferencia-grid,.assets-grid,.assets-grid-2{grid-template-columns:1fr}
+  .pillars-row,.eco-grid,.lider-grid,.lider-grid-bot{grid-template-columns:1fr 1fr}
+  .cert-grid,.vision-pillars,.vision-stats{grid-template-columns:1fr 1fr}
+  .edu-grid,.ganancias-list,.viajes-list{grid-template-columns:1fr}
+  .index-grid{grid-template-columns:1fr}
+  .idx-item{border-right:none!important}
+  .idiomas-strip{grid-template-columns:1fr 1fr;gap:.5px}
+  .cierre-contacts{flex-direction:column;gap:1.5rem;align-items:center}
+  .aerolineas-grid{flex-wrap:wrap}
+  #sdots{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="nav">
+  <div class="n-brand">
+    <div class="n-logo"></div>
+    <span class="n-name">Corona Capital Partner</span>
+  </div>
+  <ul class="n-links">
+    <li><a href="#s3">Nosotros</a></li>
+    <li><a href="#s4">Rentabilidad</a></li>
+    <li><a href="#s5">Ecosistema</a></li>
+    <li><a href="#s6">Club Privado</a></li>
+    <li><a href="#s7">Formación</a></li>
+    <li><a href="#s10">Visión</a></li>
+  </ul>
+  <div class="n-tag">Confidencial · 2026</div>
+</nav>
+
+<!-- ─── SCROLL DOTS ─── -->
+<div id="sdots">
+  <div class="sd on" onclick="goto('s1')"></div>
+  <div class="sd" onclick="goto('s2')"></div>
+  <div class="sd" onclick="goto('s3')"></div>
+  <div class="sd" onclick="goto('s4')"></div>
+  <div class="sd" onclick="goto('s5')"></div>
+  <div class="sd" onclick="goto('s6')"></div>
+  <div class="sd" onclick="goto('s7')"></div>
+  <div class="sd" onclick="goto('s8')"></div>
+  <div class="sd" onclick="goto('s9')"></div>
+  <div class="sd" onclick="goto('s10')"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     01  PORTADA
+══════════════════════════════════════════════ -->
+<section id="s1">
+  <!-- Deco elements matching original diagonal style -->
+  <div class="portada-deco">
+    <div class="pd-line1"></div>
+    <div class="pd-line2"></div>
+    <div class="pd-corner"></div>
+    <div class="pd-dot-grid">
+      <div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div>
+      <div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div>
+      <div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div>
+      <div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div><div class="pd-dot"></div>
+    </div>
+  </div>
+
+  <div class="portada-inner">
+    <div>
+      <div class="pd-super rv">Portafolio de Presentación · 2026</div>
+      <h1 class="pd-h1 rv d1">
+        CORONA<br>
+        <span class="capital-word">CAPITAL</span>
+        PARTNER
+      </h1>
+      <div class="pd-sub rv d2">Fondo Privado de Inversión &amp; Club de Crecimiento Global</div>
+      <p class="pd-conf rv d3">Confidencial · Uso Exclusivo Para Inversionistas Aliados</p>
+      <div class="pd-scroll rv d4">
+        <div class="pd-scroll-bar"></div>
+        Más que un fondo, somos una plataforma de crecimiento integral.
+      </div>
+    </div>
+    <div class="pd-right rv d2">
+      <p class="pd-tagline">
+        "Crecimiento privado.<br>Escala global."
+      </p>
+      <p class="pd-url">coronacapitalpartners.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     02  ÍNDICE DE CONTENIDO
+══════════════════════════════════════════════ -->
+<section id="s2" style="min-height:auto">
+  <div class="pad-sm">
+    <div class="eyebrow dk-eyebrow rv">Índice de Contenido</div>
+    <h2 class="section-title rv d1" style="color:var(--ink)">
+      CONTENIDO
+    </h2>
+    <div class="index-grid rv d2">
+      <div class="idx-item">
+        <div class="idx-num">03</div>
+        <div class="idx-body">
+          <h4>Sobre Nosotros</h4>
+          <p>Quiénes somos y nuestra propuesta de valor</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">04</div>
+        <div class="idx-body">
+          <h4>Modelo de Rentabilidad</h4>
+          <p>Rendimiento anual objetivo 23–24%</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">05</div>
+        <div class="idx-body">
+          <h4>Estructura de Ganancias</h4>
+          <p>Distribución, reinversión y gestión activa</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">06</div>
+        <div class="idx-body">
+          <h4>Ecosistema Financiero</h4>
+          <p>Plataforma digital global e infraestructura</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">07</div>
+        <div class="idx-body">
+          <h4>Beneficios del Club Privado</h4>
+          <p>Viajes, experiencias y aerolíneas aliadas</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">08</div>
+        <div class="idx-body">
+          <h4>Clubes y Experiencias</h4>
+          <p>Runics Club y red exclusiva de alto nivel</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">09</div>
+        <div class="idx-body">
+          <h4>Formación y Liderazgo</h4>
+          <p>Programas de desarrollo personal</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">10</div>
+        <div class="idx-body">
+          <h4>Programas Educativos</h4>
+          <p>Carreras, maestrías e idiomas</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">11</div>
+        <div class="idx-body">
+          <h4>Certificación Internacional</h4>
+          <p>Reconocimiento global y títulos</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+      <div class="idx-item">
+        <div class="idx-num">12</div>
+        <div class="idx-body">
+          <h4>Nuestra Visión</h4>
+          <p>Propósito estratégico y valores</p>
+        </div>
+        <div class="idx-dots"><div class="idx-dot"></div><div class="idx-dot"></div><div class="idx-dot"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     03  SOBRE NOSOTROS
+══════════════════════════════════════════════ -->
+<section id="s3">
+  <div class="s3-deco-ring"></div>
+  <div class="s3-inner">
+    <!-- Ghost bg text -->
+    <div class="s3-super rv">Ecosistemas Global De Oportunidades.</div>
+
+    <div class="eyebrow rv d1">03 — Sobre Nosotros</div>
+    <h2 class="section-title rv d2">
+      ECOSISTEMAS GLOBAL<br>DE <span class="rose-word">OPORTUNIDADES.</span>
+    </h2>
+
+    <div class="rule rv d3"></div>
+
+    <!-- ¿Qué nos diferencia? -->
+    <p style="font-size:.65rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);margin-bottom:1.2rem;" class="rv d3">¿Qué nos diferencia?</p>
+    <div class="diferencia-grid rv d4">
+      <div class="df-card">
+        <h3>Inversión Inteligente</h3>
+        <p>Estrategia diversificada con activos tradicionales y modernos.</p>
+      </div>
+      <div class="df-card highlight">
+        <h3>Crecimiento Integral</h3>
+        <p>Más que rentabilidad: conexiones, formación y expansión global.</p>
+      </div>
+      <div class="df-card">
+        <h3>Club Privado</h3>
+        <p>Ecosistema exclusivo: capital, educación, experiencias y vida.</p>
+      </div>
+    </div>
+
+    <!-- Misión -->
+    <div class="rv d4" style="margin-top:2.5rem">
+      <p style="font-size:.65rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem;">Nuestra Misión</p>
+      <p class="mision-text">
+        Nuestra estructura integra inversión estratégica, desarrollo personal y beneficios exclusivos dentro de un modelo de club privado, donde cada miembro accede no solo a rentabilidad, sino a conexiones de alto valor, formación y expansión.
+      </p>
+      <p class="mision-accent">Más que un fondo — somos una plataforma de crecimiento integral.</p>
+    </div>
+
+    <!-- Pillars row -->
+    <div class="pillars-row rv d5">
+      <div class="pillar-card">
+        <h4>Capital Inteligente</h4>
+        <p>Gestionado con análisis estratégico</p>
+      </div>
+      <div class="pillar-card">
+        <h4>Visión Global</h4>
+        <p>Oportunidades sin fronteras</p>
+      </div>
+      <div class="pillar-card">
+        <h4>Transparencia</h4>
+        <p>Contratos formales y claridad total</p>
+      </div>
+      <div class="pillar-card">
+        <h4>Comunidad</h4>
+        <p>Red de alto valor e impacto global</p>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-block rv d6">
+      <p>"No se trata solo de invertir. Se trata de hacerlo con estructura, visión y propósito."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     04  MODELO DE RENTABILIDAD + ESTRUCTURA DE GANANCIAS
+══════════════════════════════════════════════ -->
+<section id="s4" style="min-height:auto">
+  <div class="pad-sm">
+    <!-- Rendimiento hero banner -->
+    <div class="rend-hero rv">
+      <p class="rend-label">Rendimiento Anual Objetivo</p>
+      <div class="rend-number">23<span class="pct">%</span> — 24<span class="pct">%</span></div>
+      <p class="rend-sub">Estrategia diversificada de activos tradicionales y modernos</p>
+    </div>
+
+    <div class="eyebrow dk-eyebrow rv">04 — Modelo de Rentabilidad</div>
+    <h2 class="section-title rv d1" style="color:var(--ink)">ESTRATEGIA DE <span class="rose-word" style="color:var(--rose-dk)">ACTIVOS</span></h2>
+
+    <div class="rule dk-rule rv d2"></div>
+
+    <div class="assets-grid rv d2">
+      <div class="asset-card">
+        <div class="asset-n">01</div>
+        <h4>Finca Raíz</h4>
+        <p>Bienes raíces en mercados estratégicos</p>
+      </div>
+      <div class="asset-card">
+        <div class="asset-n">02</div>
+        <h4>Proyectos Privados</h4>
+        <p>Participación en inversión privada</p>
+      </div>
+      <div class="asset-card featured">
+        <div class="asset-n">03</div>
+        <h4>Mercados Financieros</h4>
+        <p>Estrategias en mercados globales</p>
+      </div>
+    </div>
+    <div class="assets-grid assets-grid-2 rv d3" style="margin-top:.5px">
+      <div class="asset-card">
+        <div class="asset-n">04</div>
+        <h4>Activos Digitales</h4>
+        <p>Operaciones cripto y liquidez digital</p>
+      </div>
+      <div class="asset-card featured" style="background:var(--ink)">
+        <div class="asset-n">05</div>
+        <h4>Arbitraje &amp; P2P</h4>
+        <p>Modelos de arbitraje y comercio P2P</p>
+      </div>
+    </div>
+
+    <!-- Estructura de Ganancias -->
+    <div class="ganancias-section rv d4">
+      <h3 class="assets-section" style="font-size:.65rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rose-dk);margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem;">
+        Estructura de Ganancias
+        <span style="flex:1;display:block;height:.5px;background:rgba(10,10,10,.12)"></span>
+      </h3>
+      <div class="ganancias-list">
+        <div class="gain-item">
+          <div class="gain-dot"></div>
+          <div>
+            <h5>Distribución mensual de utilidades</h5>
+            <p>Acceso mensual a rendimientos generados</p>
+          </div>
+        </div>
+        <div class="gain-item">
+          <div class="gain-dot"></div>
+          <div>
+            <h5>Reinversión compuesta disponible</h5>
+            <p>Potencia el crecimiento con interés compuesto</p>
+          </div>
+        </div>
+        <div class="gain-item">
+          <div class="gain-dot"></div>
+          <div>
+            <h5>Gestión activa del capital</h5>
+            <p>Análisis estratégico continuo para optimizar</p>
+          </div>
+        </div>
+        <div class="gain-item">
+          <div class="gain-dot"></div>
+          <div>
+            <h5>Contratos formales por inversión</h5>
+            <p>Transparencia, respaldo y claridad operativa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-section rv d5">
+      <div class="chart-bars">
+        <div class="cb" style="height:23%"><span class="pct-label">23%</span><span class="yr-label">Año 1</span></div>
+        <div class="cb" style="height:38%"><span class="pct-label">51%</span><span class="yr-label">Año 2</span></div>
+        <div class="cb" style="height:60%"><span class="pct-label">88%</span><span class="yr-label">Año 3</span></div>
+        <div class="cb" style="height:80%"><span class="pct-label">130%</span><span class="yr-label">Año 4</span></div>
+        <div class="cb last" style="height:100%"><span class="pct-label">188%</span><span class="yr-label">Año 5</span></div>
+      </div>
+      <p class="chart-caption" style="margin-top:2.5rem">Crecimiento Compuesto Proyectado Con Reinversión</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     05  ECOSISTEMA FINANCIERO
+══════════════════════════════════════════════ -->
+<section id="s5" style="min-height:auto">
+  <div class="eco-deco-line"></div>
+  <div class="pad-sm">
+    <div class="eyebrow rv">05 — Ecosistema Financiero</div>
+    <h2 class="section-title rv d1">ECOSISTEMA <span class="rose-word">FINANCIERO</span></h2>
+    <p class="body rv d2" style="margin-top:.8rem">
+      Infraestructura financiera moderna, flexible y global para todos nuestros miembros.
+    </p>
+    <div class="eco-grid rv d3">
+      <div class="eco-card dark">
+        <div class="eco-num">01</div>
+        <h4>Plataforma Digital</h4>
+        <p>Plataforma integrada de gestión de capital con acceso 24/7</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-num">02</div>
+        <h4>Recargas Cripto</h4>
+        <p>Recargas seguras mediante criptomonedas principales</p>
+      </div>
+      <div class="eco-card dark">
+        <div class="eco-num">03</div>
+        <h4>Conversión Fiat-Cripto</h4>
+        <p>Conversión eficiente entre cripto y moneda fiat</p>
+      </div>
+      <div class="eco-card" style="background:var(--rose)">
+        <div class="eco-num" style="color:rgba(10,10,10,.3);opacity:1">04</div>
+        <h4 style="color:rgba(10,10,10,.8)">Sistema P2P</h4>
+        <p style="color:rgba(10,10,10,.55)">Liquidez directa a través de sistema P2P interno</p>
+      </div>
+      <div class="eco-card dark">
+        <div class="eco-num">05</div>
+        <h4>Transferencias Ágiles</h4>
+        <p>Retiros y transferencias rápidas sin fricciones</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-num">06</div>
+        <h4>Control Tiempo Real</h4>
+        <p>Herramientas de seguimiento y control en vivo</p>
+      </div>
+    </div>
+    <div class="eco-highlight rv d4">
+      <div>
+        <p>Opera con libertad, velocidad y eficiencia en un entorno financiero globalizado.</p>
+        <small>Tarjeta Premium exclusiva con acceso a retiros en cajeros ATM en todo el mundo.</small>
+      </div>
+      <div class="eco-tag">Premium Global</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     06  BENEFICIOS DEL CLUB PRIVADO
+══════════════════════════════════════════════ -->
+<section id="s6" style="min-height:auto">
+  <div class="club-deco-top"></div>
+  <div class="pad-sm">
+    <div class="eyebrow dk-eyebrow rv">07 — Beneficios del Club Privado</div>
+    <h2 class="section-title rv d1" style="color:var(--ink)">BENEFICIOS DEL <span style="color:var(--rose-dk)">CLUB PRIVADO</span></h2>
+    <p class="club-intro rv d2">Ser parte de Corona Capital Partner es pertenecer a una red diseñada para elevar tu calidad de vida.</p>
+
+    <!-- Viajes y Experiencias -->
+    <div class="viajes-section rv d3">
+      <h3>Viajes y Experiencias Globales</h3>
+      <div class="viajes-list">
+        <div class="vi-item">
+          <div class="vi-dot"></div>
+          <p>Acceso a tarifas preferenciales con aerolíneas internacionales</p>
+        </div>
+        <div class="vi-item">
+          <div class="vi-dot"></div>
+          <p>Descuentos exclusivos para miembros activos de nuestros clubes</p>
+        </div>
+        <div class="vi-item">
+          <div class="vi-dot"></div>
+          <p>Beneficios en más de 3.250 hoteles a nivel mundial</p>
+        </div>
+        <div class="vi-item">
+          <div class="vi-dot"></div>
+          <p>Upgrades, atención prioritaria y experiencias personalizadas</p>
+        </div>
+        <div class="vi-item">
+          <div class="vi-dot"></div>
+          <p>Paquetes de viaje diseñados para negocios y placer</p>
+        </div>
+        <div class="vi-item" style="background:transparent"></div>
+      </div>
+    </div>
+
+    <!-- Aerolíneas aliadas -->
+    <div class="rv d4">
+      <p class="aerolineas-label">Aerolíneas Aliadas y Socias de Crecimiento:</p>
+      <div class="aerolineas-grid">
+        <div class="al-card"><div class="al-name">Avianca</div></div>
+        <div class="al-card"><div class="al-name">Wingo</div></div>
+        <div class="al-card"><div class="al-name">SATENA</div></div>
+        <div class="al-card"><div class="al-name">Copa Airlines</div></div>
+        <div class="al-card"><div class="al-name">LATAM Airlines</div></div>
+      </div>
+    </div>
+
+    <!-- Clubes Internacionales -->
+    <div class="clubes-grid rv d5">
+      <h3>Clubes Internacionales</h3>
+      <div class="cl-item"><div class="cl-dot"></div><p>Runing Club Internacional</p></div>
+      <div class="cl-item"><div class="cl-dot"></div><p>Encuentros con empresarios, inversionistas y líderes globales</p></div>
+      <div class="cl-item"><div class="cl-dot"></div><p>Eventos privados de alto nivel</p></div>
+      <div class="cl-item"><div class="cl-dot"></div><p>Acceso a oportunidades de negocio en distintos mercados</p></div>
+    </div>
+    <p class="club-footer rv d5">Formar parte significa entrar en un entorno donde las oportunidades se construyen.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     07  FORMACIÓN Y LIDERAZGO
+══════════════════════════════════════════════ -->
+<section id="s7" style="min-height:auto">
+  <div class="pad-sm">
+    <div class="eyebrow rv">09 — Formación y Liderazgo</div>
+    <h2 class="section-title rv d1">PROGRAMA DE LIDERAZGO<br>Y ALTO <span class="rose-word">DESEMPEÑO</span></h2>
+    <div class="lider-meta rv d2">
+      <div class="lider-badge">Online</div>
+      <div class="lider-badge">Duración: 6 a 12 meses</div>
+    </div>
+    <p class="lider-desc rv d2">
+      Un programa diseñado para transformar visión, mentalidad y capacidad de ejecución. Incluye sesiones prácticas, acompañamiento personalizado y aplicación en escenarios reales del mundo de los negocios.
+    </p>
+    <div class="lider-grid rv d3">
+      <div class="ld-card">
+        <div class="ld-n">01</div>
+        <h4>Liderazgo Estratégico</h4>
+        <p>Toma de decisiones de alto impacto</p>
+      </div>
+      <div class="ld-card dk">
+        <div class="ld-n">02</div>
+        <h4>Inteligencia Emocional</h4>
+        <p>Aplicada al mundo de los negocios</p>
+      </div>
+      <div class="ld-card">
+        <div class="ld-n">03</div>
+        <h4>Psicología del Éxito</h4>
+        <p>Disciplina financiera y mentalidad ganadora</p>
+      </div>
+      <div class="ld-card">
+        <div class="ld-n">04</div>
+        <h4>Comunicación e Influencia</h4>
+        <p>Avanzada para entornos profesionales</p>
+      </div>
+    </div>
+    <div class="lider-grid lider-grid-bot rv d4" style="margin-top:.5px">
+      <div class="ld-card dk">
+        <div class="ld-n">05</div>
+        <h4>Gestión de Equipos</h4>
+        <p>Expansión organizacional efectiva</p>
+      </div>
+      <div class="ld-card">
+        <div class="ld-n">06</div>
+        <h4>Construcción de Riqueza</h4>
+        <p>Sostenible con visión de largo plazo</p>
+      </div>
+      <div class="ld-card">
+        <div class="ld-n">07</div>
+        <h4>Desarrollo de Visión Global</h4>
+        <p>Perspectiva y liderazgo internacional</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     08  PROGRAMAS EDUCATIVOS
+══════════════════════════════════════════════ -->
+<section id="s8" style="min-height:auto">
+  <div class="pad-sm">
+    <div class="eyebrow dk-eyebrow rv">10 — Programas Educativos</div>
+    <h2 class="section-title rv d1" style="color:var(--ink)">PROGRAMAS EDUCATIVOS <span style="color:var(--rose-dk)">PROFESIONALES</span></h2>
+    <p class="body-dk rv d2" style="margin-top:.5rem">
+      Formación estructurada tipo carrera profesional · Duración: 12 meses (Online)
+    </p>
+    <div class="edu-grid rv d3">
+      <!-- Profesionales -->
+      <div class="edu-col">
+        <div class="edu-col-label">Programas</div>
+        <h3>Profesionales</h3>
+        <hr>
+        <ul class="prog-list">
+          <li><span class="ln">01</span>Administración de Empresas</li>
+          <li><span class="ln">02</span>Contaduría Pública</li>
+          <li><span class="ln">03</span>Finanzas e Inversiones</li>
+          <li><span class="ln">04</span>Negocios Internacionales</li>
+          <li><span class="ln">05</span>Marketing Estratégico y Marca Personal</li>
+          <li><span class="ln">06</span>Economía Digital y Activos Modernos</li>
+        </ul>
+      </div>
+      <!-- Maestría -->
+      <div class="edu-col dark">
+        <div class="edu-col-label">Programas de</div>
+        <h3>Maestría</h3>
+        <div class="sub-level">Nivel Avanzado</div>
+        <div class="maestria-item">
+          <h5>Liderazgo Estratégico</h5>
+          <p>Visión y liderazgo global de alto nivel</p>
+        </div>
+        <div class="maestria-item">
+          <h5>Finanzas e Inversiones Globales</h5>
+          <p>Domina mercados financieros globales</p>
+        </div>
+        <div class="maestria-item">
+          <h5>Desarrollo Empresarial</h5>
+          <p>Construye y escala negocios de impacto</p>
+        </div>
+        <div class="incluye-section">
+          <div class="incluye-label">Incluye:</div>
+          <ul class="inc-list">
+            <li>Cert. con programas aliados en EE.UU.</li>
+            <li>Aval de instituciones aliadas</li>
+            <li>Título emitido en el ecosistema CCP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Idiomas strip -->
+    <div class="idiomas-strip rv d4">
+      <div class="il-label">Programas de Idiomas</div>
+      <div class="il-sub">El acceso global requiere comunicación global · Enfoque en negocios y expansión internacional</div>
+      <div class="il-lang">Inglés</div>
+      <div class="il-lang">Francés</div>
+      <div class="il-lang">Italiano</div>
+      <div class="il-lang">Portugués</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     09  CERTIFICACIÓN INTERNACIONAL
+══════════════════════════════════════════════ -->
+<section id="s9" style="min-height:auto">
+  <div class="pad-sm">
+    <div class="eyebrow rv">11 — Certificación Internacional</div>
+    <h2 class="section-title rv d1">CERTIFICACIÓN <span class="rose-word">INTERNACIONAL</span></h2>
+    <p class="cert-intro rv d2">Nuestros programas cuentan con proyección y reconocimiento global.</p>
+
+    <div class="cert-grid rv d3">
+      <div class="cert-card dk">
+        <div class="cert-icon"><span>◈</span></div>
+        <div>
+          <h4>Reconocimiento Internacional</h4>
+          <p>Certificaciones con validez en múltiples países</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><span>◉</span></div>
+        <div>
+          <h4>Estándares Globales</h4>
+          <p>Formación alineada a estándares internacionales</p>
+        </div>
+      </div>
+      <div class="cert-card dk">
+        <div class="cert-icon"><span>◎</span></div>
+        <div>
+          <h4>Preparación Profesional</h4>
+          <p>Para desempeñarse en cualquier parte del mundo</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><span>◆</span></div>
+        <div>
+          <h4>Enfoque Práctico</h4>
+          <p>Orientado a resultados reales, no solo teoría</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alianzas-section rv d4">
+      <h4>Alianzas Educativas</h4>
+      <div class="alianzas-item">
+        <span>Certificación con programas aliados en Estados Unidos</span>
+      </div>
+    </div>
+
+    <div class="cert-cta-block rv d5">
+      <h3>Una educación diseñada para el mundo real.</h3>
+      <p>Más que un título — una transformación completa de visión, mentalidad y capacidad de ejecución que te posiciona como líder en cualquier mercado.</p>
+      <em>El éxito global comienza con formación global.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     10  NUESTRA VISIÓN
+══════════════════════════════════════════════ -->
+<section id="s10">
+  <div class="vision-bg-text">VISIÓN</div>
+  <div class="vision-inner">
+    <div class="eyebrow rv">12 — Nuestra Visión</div>
+    <h2 class="section-title rv d1">NUESTRA <span class="rose-word">VISIÓN</span></h2>
+    <div class="rule rv d2"></div>
+
+    <p class="vision-lead rv d2">
+      Construimos una comunidad privada donde convergen:<br>
+      <em>capital, educación, conexiones estratégicas y estilo de vida.</em>
+    </p>
+    <p class="vision-body rv d3">
+      Nuestra visión es posicionar a Corona Capital Partner como un referente global en inversión privada, donde cada miembro no solo incrementa su patrimonio, sino que evoluciona como líder y accede a oportunidades sin fronteras.
+    </p>
+
+    <div class="vision-pillars rv d4">
+      <div class="vp-card">
+        <div class="vp-icon"></div>
+        <p>El capital se gestiona con inteligencia</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon"></div>
+        <p>Las personas crecen con visión</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon"></div>
+        <p>Las oportunidades se transforman en expansión</p>
+      </div>
+    </div>
+
+    <div class="creemos-block rv d5">
+      <div class="creemos-label">Creemos en un modelo donde:</div>
+      <h3>En Corona Capital Partner, cada decisión está orientada a generar valor sostenible, expansión estratégica y posicionamiento global.</h3>
+      <p>Nuestro compromiso: ofrecer un entorno donde capital, conocimiento y oportunidades convergen para construir resultados reales.</p>
+    </div>
+
+    <div class="vision-stats rv d6">
+      <div class="vs-cell">
+        <div class="vs-num">23–24%</div>
+        <div class="vs-label">Rendimiento</div>
+        <div class="vs-sub">Anual</div>
+      </div>
+      <div class="vs-cell">
+        <div class="vs-num">3,250+</div>
+        <div class="vs-label">Hoteles</div>
+        <div class="vs-sub">Aliados</div>
+      </div>
+      <div class="vs-cell">
+        <div class="vs-num">4</div>
+        <div class="vs-label">Idiomas</div>
+        <div class="vs-sub">Disponibles</div>
+      </div>
+      <div class="vs-cell">
+        <div class="vs-num">12</div>
+        <div class="vs-label">Meses</div>
+        <div class="vs-sub">Formación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CIERRE
+══════════════════════════════════════════════ -->
+<section id="s11" style="min-height:auto">
+  <div class="cierre-deco"></div>
+  <div class="section-content" style="position:relative;z-index:1;width:100%">
+    <h2 class="cierre-logo rv">
+      CORONA <span class="rl">CAPITAL</span> PARTNER
+    </h2>
+    <p class="cierre-tagline rv d1">"Más que un fondo, somos una plataforma de crecimiento integral."</p>
+    <div class="cierre-rule rv d2"></div>
+    <div class="cierre-contacts rv d3">
+      <div class="cc-item">
+        <div class="cc-l">Plataforma</div>
+        <div class="cc-v">coronacapitalpartners.com</div>
+      </div>
+      <div class="cc-item">
+        <div class="cc-l">Categoría</div>
+        <div class="cc-v">Fondo Privado · Club de Crecimiento Global</div>
+      </div>
+      <div class="cc-item">
+        <div class="cc-l">Edición</div>
+        <div class="cc-v">Portafolio de Presentación 2026</div>
+      </div>
+    </div>
+    <div class="seal-box rv d4">
+      Confidencial · Uso Exclusivo Para Inversionistas Aliados · Corona Capital Partner 2026
+    </div>
+  </div>
+  <div class="cierre-yr">CCP · MMXXVI</div>
+</section>
+
+<script>
+(function(){
+  const nav=document.getElementById('nav');
+  const dots=[...document.querySelectorAll('.sd')];
+  const sections=[...document.querySelectorAll('section[id]')];
+  const revealEls=[...document.querySelectorAll('.rv')];
+
+  function onScroll(){
+    const sy=window.scrollY;
+    nav.classList.toggle('solid',sy>60);
+
+    revealEls.forEach(el=>{
+      if(el.getBoundingClientRect().top<window.innerHeight*.88)
+        el.classList.add('in');
+    });
+
+    let ci=0;
+    sections.forEach((s,i)=>{
+      if(sy>=s.offsetTop-window.innerHeight*.4) ci=i;
+    });
+    dots.forEach((d,i)=>d.classList.toggle('on',i===ci));
+  }
+
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  window.goto=function(id){
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  };
+})();
+</script>
+</body>
+</html>
